@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital Code Hub - Login</title>
+<link rel="stylesheet" href="login.css">
+
+</head>
+<body>
+
+  <header>
+    <div class="logo">DIGITAL CODE HUB</div>
+    <nav>
+      <a href="javascript:void(0)" onclick="showPage('home')">HOME</a>
+      <a href="javascript:void(0)" onclick="showPage('about')">ABOUT</a>
+      <a href="javascript:void(0)" onclick="showPage('contact')">CONTACT</a>
+      <button class="login-nav-btn" onclick="showCard('login')">Login</button>
+    </nav>
+  </header>
+
+  <div class="hero page active" id="page-home">
+    <h1>Welcome to Digital Code Hub</h1>
+    <p>Learn to code, build real projects, and grow your career with our community of developers.</p>
+    <button class="hero-btn" onclick="showCard('login')">Get Started</button>
+  </div>
+
+  <div class="page info-page" id="page-about">
+    <div class="info-card">
+      <h2>About Us</h2>
+      <p>Digital Code Hub is an online learning community built for people who want to actually ship code, not just watch tutorials. We pair short, focused lessons with real projects so every skill you learn gets used right away.</p>
+      <p>Founded by a small team of working developers, our mission is simple: make quality programming education accessible, practical, and a little less intimidating.</p>
+      <div class="stats">
+        <div><strong>12,000+</strong><span>Students</span></div>
+        <div><strong>150+</strong><span>Courses</span></div>
+        <div><strong>40+</strong><span>Countries</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page info-page" id="page-contact">
+    <div class="info-card">
+      <h2>Contact Us</h2>
+      <div class="contact-details">
+        <div>Email: support@digitalcodehub.com</div>
+        <div>Phone: +1 (555) 010-2938</div>
+        <div>Hours: Mon-Fri, 9am - 6pm</div>
+      </div>
+      <div class="message" id="contact-message"></div>
+      <form id="contact-form" novalidate>
+        <div class="input-group">
+          <input type="text" id="contact-name" placeholder="Your name" required>
+        </div>
+        <div class="input-group">
+          <input type="email" id="contact-email" placeholder="Your email" required>
+        </div>
+        <div class="input-group">
+          <input type="text" id="contact-subject" placeholder="Subject" required>
+        </div>
+        <div class="input-group">
+          <textarea id="contact-message-body" rows="5" placeholder="Your message" 
+          required style="width:100%; padding:14px 16px; border:1.5px solid rgba(20,35,25,0.6); border-radius:6px; 
+          background: rgba(255,255,255,0.15); font-size:15px; color:#14231b; font-family:inherit; resize:vertical;">
+          </textarea>
+        </div>
+        <button type="submit" class="primary-btn">Send message</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+
+    <!-- LOGIN CARD -->
+    <div class="card" id="login-card">
+      <button class="close-btn" title="Close">&times;</button>
+      <h2>Login</h2>
+      <div class="message" id="login-message"></div>
+
+      <form id="login-form" novalidate>
+        <div class="input-group">
+          <input type="email" id="login-email" placeholder="Email" required>
+          <span class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M2 6l10 7 10-7"></path>
+            </svg>
+          </span>
+        </div>
+
+        <div class="input-group">
+          <input type="password" id="login-password" placeholder="Password" required>
+          <span class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+          </span>
+        </div>
+
+        <div class="options-row">
+          <label><input type="checkbox" id="remember-me"> Remember me</label>
+          <a onclick="showCard('forgot')">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="primary-btn">Login</button>
+      </form>
+
+      <div class="switch-link">
+        Don't have an account? <a onclick="showCard('signup')">Sign up</a>
+      </div>
+
+      <footer>
+        <p>&copy; 2026 Digital code hub. All rights reserved.</p>
+        
+      </footer>
+    </div>
+
+    <!-- SIGNUP CARD -->
+    <div class="card hidden" id="signup-card">
+      <button class="close-btn" title="Close">&times;</button>
+      <h2>Sign Up</h2>
+      <div class="subtitle">Create your account</div>
+      <div class="message" id="signup-message"></div>
+
+      <form id="signup-form" novalidate>
+        <div class="input-group">
+          <input type="text" id="signup-name" placeholder="Full name" required>
+        </div>
+        <div class="input-group">
+          <input type="email" id="signup-email" placeholder="Email" required>
+        </div>
+        <div class="input-group">
+          <input type="password" id="signup-password" placeholder="Password (min 6 characters)" required>
+        </div>
+        <div class="input-group">
+          <input type="password" id="signup-confirm" placeholder="Confirm password" required>
+        </div>
+
+        <button type="submit" class="primary-btn">Create account</button>
+      </form>
+
+      <div class="switch-link">
+        Already have an account? <a onclick="showCard('login')">Login</a>
+      </div>
+    </div>
+
+    <!-- FORGOT PASSWORD CARD -->
+    <div class="card hidden" id="forgot-card">
+      <button class="close-btn" title="Close">&times;</button>
+      <h2>Reset Password</h2>
+      <div class="subtitle" id="forgot-subtitle">Enter your account email to continue</div>
+      <div class="message" id="forgot-message"></div>
+
+      <form id="forgot-email-form" novalidate>
+        <div class="input-group">
+          <input type="email" id="forgot-email" placeholder="Email" required>
+        </div>
+        <button type="submit" class="primary-btn">Find account</button>
+      </form>
+
+      <form id="forgot-reset-form" novalidate style="display:none;">
+        <div class="input-group">
+          <input type="password" id="new-password" placeholder="New password (min 6 characters)" required>
+        </div>
+        <div class="input-group">
+          <input type="password" id="confirm-new-password" placeholder="Confirm new password" required>
+        </div>
+        <button type="submit" class="primary-btn">Set new password</button>
+      </form>
+
+      <div class="switch-link">
+        Remembered it? <a onclick="showCard('login')">Back to login</a>
+      </div>
+    </div>
+
+    <!-- DASHBOARD (shown after successful login) -->
+    <div class="card hidden dashboard" id="dashboard-card">
+      <button class="close-btn" title="Close">&times;</button>
+      <div class="avatar" id="dashboard-initial">?</div>
+      <h2 id="dashboard-name">Welcome!</h2>
+      <p id="dashboard-email">you@example.com</p>
+      <button class="primary-btn" onclick="logout()">Log out</button>
+    </div>
+
+  </div>
+
+<script>
+  // ---- In-memory "database" of registered users (resets on page reload) ----
+  // Seeded with one demo account so login can be tested right away.
+  const users = [
+    { name: "Demo User", email: "demo@digitalcodehub.com", password: "demo123" }
+  ];
+
+  let forgotTargetEmail = null;
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    hideOverlay();
+    window.scrollTo(0, 0);
+  }
+
+  function showCard(name) {
+    document.getElementById('overlay').classList.add('active');
+    document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+    document.getElementById(name + '-card').classList.remove('hidden');
+    clearMessages();
+  }
+
+  function hideOverlay() {
+    document.getElementById('overlay').classList.remove('active');
+  }
+
+  function clearMessages() {
+    document.querySelectorAll('.message').forEach(m => {
+      m.classList.remove('show', 'success', 'error');
+      m.textContent = '';
+    });
+  }
+
+  function setMessage(id, text, type) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.classList.remove('success', 'error');
+    el.classList.add('show', type);
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  // Close buttons: for this standalone demo, close just returns to the login view
+  document.querySelectorAll('.close-btn').forEach(btn => {
+    btn.addEventListener('click', hideOverlay);
+  });
+
+  // ---- LOGIN ----
+  document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value.trim().toLowerCase();
+    const password = document.getElementById('login-password').value;
+
+    if (!isValidEmail(email)) {
+      setMessage('login-message', 'Please enter a valid email address.', 'error');
+      return;
+    }
+    if (!password) {
+      setMessage('login-message', 'Please enter your password.', 'error');
+      return;
+    }
+
+    const user = users.find(u => u.email.toLowerCase() === email);
+    if (!user) {
+      setMessage('login-message', 'No account found with that email. Try signing up.', 'error');
+      return;
+    }
+    if (user.password !== password) {
+      setMessage('login-message', 'Incorrect password. Please try again.', 'error');
+      return;
+    }
+
+    document.getElementById('dashboard-initial').textContent = user.name.charAt(0).toUpperCase();
+    document.getElementById('dashboard-name').textContent = 'Welcome, ' + user.name + '!';
+    document.getElementById('dashboard-email').textContent = user.email;
+    showCard('dashboard');
+  });
+
+  // ---- SIGNUP ----
+  document.getElementById('signup-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('signup-name').value.trim();
+    const email = document.getElementById('signup-email').value.trim().toLowerCase();
+    const password = document.getElementById('signup-password').value;
+    const confirm = document.getElementById('signup-confirm').value;
+
+    if (!name) {
+      setMessage('signup-message', 'Please enter your full name.', 'error');
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setMessage('signup-message', 'Please enter a valid email address.', 'error');
+      return;
+    }
+    if (users.some(u => u.email.toLowerCase() === email)) {
+      setMessage('signup-message', 'An account with this email already exists.', 'error');
+      return;
+    }
+    if (password.length < 6) {
+      setMessage('signup-message', 'Password must be at least 6 characters.', 'error');
+      return;
+    }
+    if (password !== confirm) {
+      setMessage('signup-message', 'Passwords do not match.', 'error');
+      return;
+    }
+
+    users.push({ name, email, password });
+    setMessage('signup-message', 'Account created! Redirecting to login...', 'success');
+    document.getElementById('signup-form').reset();
+
+    setTimeout(() => {
+      showCard('login');
+      setMessage('login-message', 'Account created successfully. Please log in.', 'success');
+    }, 1200);
+  });
+
+  // ---- FORGOT PASSWORD: step 1 - find account ----
+  document.getElementById('forgot-email-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('forgot-email').value.trim().toLowerCase();
+
+    if (!isValidEmail(email)) {
+      setMessage('forgot-message', 'Please enter a valid email address.', 'error');
+      return;
+    }
+
+    const user = users.find(u => u.email.toLowerCase() === email);
+    if (!user) {
+      setMessage('forgot-message', 'No account found with that email.', 'error');
+      return;
+    }
+
+    forgotTargetEmail = email;
+    setMessage('forgot-message', 'Account found. Set a new password below.', 'success');
+    document.getElementById('forgot-email-form').style.display = 'none';
+    document.getElementById('forgot-reset-form').style.display = 'block';
+    document.getElementById('forgot-subtitle').textContent = 'Choose a new password for ' + email;
+  });
+
+  // ---- FORGOT PASSWORD: step 2 - set new password ----
+  document.getElementById('forgot-reset-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const newPassword = document.getElementById('new-password').value;
+    const confirmNew = document.getElementById('confirm-new-password').value;
+
+    if (newPassword.length < 6) {
+      setMessage('forgot-message', 'Password must be at least 6 characters.', 'error');
+      return;
+    }
+    if (newPassword !== confirmNew) {
+      setMessage('forgot-message', 'Passwords do not match.', 'error');
+      return;
+    }
+
+    const user = users.find(u => u.email.toLowerCase() === forgotTargetEmail);
+    user.password = newPassword;
+
+    setMessage('forgot-message', 'Password updated! Redirecting to login...', 'success');
+    document.getElementById('forgot-reset-form').reset();
+
+    setTimeout(() => {
+      document.getElementById('forgot-email-form').style.display = 'block';
+      document.getElementById('forgot-reset-form').style.display = 'none';
+      document.getElementById('forgot-email-form').reset();
+      forgotTargetEmail = null;
+      showCard('login');
+      setMessage('login-message', 'Password reset. Please log in with your new password.', 'success');
+    }, 1200);
+  });
+
+  function logout() {
+    showCard('login');
+  }
+
+  // ---- CONTACT FORM ----
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('contact-name').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    const subject = document.getElementById('contact-subject').value.trim();
+    const body = document.getElementById('contact-message-body').value.trim();
+
+    if (!name) {
+      setMessage('contact-message', 'Please enter your name.', 'error');
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setMessage('contact-message', 'Please enter a valid email address.', 'error');
+      return;
+    }
+    if (!subject) {
+      setMessage('contact-message', 'Please enter a subject.', 'error');
+      return;
+    }
+    if (!body) {
+      setMessage('contact-message', 'Please enter a message.', 'error');
+      return;
+    }
+
+    setMessage('contact-message', 'Thanks, ' + name + '! Your message has been sent. We\'ll get back to you soon.', 'success');
+    document.getElementById('contact-form').reset();
+  });
+</script>
+
+</body>
+</html>
